@@ -7,7 +7,10 @@
 
 prebuilt_etc {
     name: "fstab.qcom",
-    src: "etc/fstab.qcom",
+    src: select(soong_config_variable("msm8998_storage", "system_erofs"), {
+        true: ":sagit_storage_fstab_src",
+        default: "etc/fstab.qcom",
+    }),
     vendor: true,
     ramdisk_available: true,
 }
