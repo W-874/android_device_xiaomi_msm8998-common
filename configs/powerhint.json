@@ -301,7 +301,8 @@
           "0",
           "1"
       ],
-      "DefaultIndex": 0
+      "DefaultIndex": 0,
+      "WriteOnly": true
     }
   ],
   "Actions": [
