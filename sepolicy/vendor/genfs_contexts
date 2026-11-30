@@ -31,6 +31,11 @@ genfscon sysfs /devices/platform/soc/soc:qcom,cpu-cpu-ddr-bw/devfreq/soc:qcom,cp
 # MSM8998 4.19 places the touchscreen under platform/soc.
 genfscon sysfs /devices/platform/soc/c179000.i2c/i2c-5/5-0020 u:object_r:sysfs_sectouch:s0
 
+# Only the bound DSX driver's fixed control files are accessible to the HALs.
+genfscon sysfs /devices/platform/soc/c179000.i2c/i2c-5/5-0020/synaptics_force.0/touch_controls/double_tap_enable -- u:object_r:vendor_sysfs_touch_dt2w:s0
+genfscon sysfs /devices/platform/soc/c179000.i2c/i2c-5/5-0020/synaptics_force.0/touch_controls/capacitive_keys_enable -- u:object_r:vendor_sysfs_touch_keys:s0
+genfscon sysfs /devices/platform/soc/c179000.i2c/i2c-5/5-0020/synaptics_force.0/touch_controls/reversed_keys_enable -- u:object_r:vendor_sysfs_touch_keys:s0
+
 # Subsystem names consumed by peripheral manager, rmt_storage and cnss-daemon.
 genfscon sysfs /devices/platform/soc/4080000.qcom,mss/subsys0/name u:object_r:sysfs_ssr:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,ipa_fws@1e08000/subsys1/name u:object_r:sysfs_ssr:s0
