@@ -178,3 +178,7 @@ firmware_directories /vendor/firmware_mnt/image/
 
 # Charger
 /sys/class/power_supply/battery  charging_enabled    0660    system  system
+
+# Sagit touch HAL (checked on coldboot and after driver bind).
+/sys/devices/platform/soc/c179000.i2c/i2c-5/5-0020/synaptics_force.0 touch_controls/capacitive_keys_enable 0600 system system
+/sys/devices/platform/soc/c179000.i2c/i2c-5/5-0020/synaptics_force.0 touch_controls/reversed_keys_enable  0600 system system

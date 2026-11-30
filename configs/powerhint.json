@@ -319,7 +319,7 @@
     },
     {
       "Name": "DoubleTapToWakeEnable",
-      "Path": "/proc/touchpanel/double_tap_enable",
+      "Path": "/sys/devices/platform/soc/c179000.i2c/i2c-5/5-0020/synaptics_force.0/touch_controls/double_tap_enable",
       "Values": [
           "0",
           "1"
