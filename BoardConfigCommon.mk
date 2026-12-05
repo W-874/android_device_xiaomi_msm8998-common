@@ -109,6 +109,22 @@ TARGET_VENDOR_PROP += $(PLATFORM_PATH)/vendor.prop
 # QCOM
 BOARD_USES_QCOM_HARDWARE := true
 
+# The 4.19 kernel uses the SDM660 legacy CAF stack, while the board and
+# primary audio HAL retain the MSM8998 identity.
+QCOM_SOONG_NAMESPACE := hardware/qcom-caf/sdm660
+USE_DEVICE_SPECIFIC_AUDIO := true
+DEVICE_SPECIFIC_AUDIO_PATH := $(QCOM_SOONG_NAMESPACE)/audio
+
+# Export the QSSI display modules and select their clients for this board.
+TARGET_USES_LEGACY_QCOM_DISPLAY := true
+$(call soong_config_set,qtidisplay,gralloc4,true)
+$(call soong_config_set,qtidisplay,libdisplayconfig_qti_namespace,vendor/qcom/opensource/display)
+PRODUCT_SOONG_NAMESPACES += \
+    vendor/qcom/opensource/commonsys/display \
+    vendor/qcom/opensource/commonsys-intf/display \
+    vendor/qcom/opensource/interfaces/qacs/ambientdatacapture \
+    vendor/qcom/opensource/display
+
 # Recovery
 BOARD_USES_FULL_RECOVERY_IMAGE := false
 TARGET_RECOVERY_FSTAB := $(PLATFORM_PATH)/rootdir/etc/fstab.qcom
