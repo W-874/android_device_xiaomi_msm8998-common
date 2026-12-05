@@ -64,6 +64,9 @@ TARGET_BOARD_INFO_FILE := $(PLATFORM_PATH)/board-info.txt
 AUDIO_FEATURE_ENABLED_DS2_DOLBY_DAP := false
 AUDIO_FEATURE_ENABLED_EXTENDED_COMPRESS_FORMAT := true
 BOARD_USES_ALSA_AUDIO := true
+$(call soong_config_set,qtiaudio,primary_platform,MSM8998)
+# Retain the donor HAL's validation ceiling; this does not change audio policy.
+$(call soong_config_set,qtiaudio,primary_max_channel_count,8)
 
 # Filesystem
 TARGET_FS_CONFIG_GEN := $(PLATFORM_PATH)/config.fs
